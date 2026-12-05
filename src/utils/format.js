@@ -10,3 +10,17 @@ const numberFormatter = new Intl.NumberFormat('en-US', { maximumFractionDigits: 
 export function formatGel(value) {
   return `${numberFormatter.format(value).replaceAll(',', ' ')} ₾`;
 }
+
+/**
+ * 6132.5 → «6 133». Для кВт·ч, м² и прочих чисел без валюты.
+ * @param {number} value
+ * @param {number} [fractionDigits=0]
+ */
+export function formatNumber(value, fractionDigits = 0) {
+  return new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
+  })
+    .format(value)
+    .replaceAll(',', ' ');
+}
