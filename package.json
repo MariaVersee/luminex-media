@@ -1,0 +1,48 @@
+{
+  "name": "luminex-media",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "json-server --watch server/db.json --port 3001",
+    "preserver": "node scripts/db.js init",
+    "db:reset": "node scripts/db.js reset",
+    "dev:all": "concurrently -n web,api -c cyan,magenta \"npm:dev\" \"npm:server\"",
+    "build": "vite build",
+    "lint": "eslint .",
+    "format": "prettier --write src",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "axios": "^1.22.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
+    "react-router-dom": "^7.18.7",
+    "tailwindcss": "^4.3.5",
+    "yup": "^1.7.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/devtools": "^0.8.3",
+    "@vitejs/devtools-rolldown": "^0.8.3",
+    "@vitejs/devtools-vite": "^0.8.3",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "json-server": "0.17.4",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "vite": "^8.4.0"
+  }
+}

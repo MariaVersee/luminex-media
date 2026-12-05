@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Дизайн-токены проекта.
+   Всё, что объявлено в @theme, автоматически становится классами:
+   --color-brand-500 → bg-brand-500, text-brand-500, border-brand-500 ... */
+@theme {
+  /* Фирменный цвет Luminex: «электрический» голубой, ассоциация с LED */
+  --color-brand-50: #ecfeff;
+  --color-brand-100: #cffafe;
+  --color-brand-300: #67e8f9;
+  --color-brand-500: #06b6d4;
+  --color-brand-600: #0891b2;
+  --color-brand-700: #0e7490;
+
+  /* Тёмный фон для showcase-секций (свечение LED лучше видно на тёмном) */
+  --color-surface-dark: #0b1120;
+
+  /* Шрифт с поддержкой грузинского алфавита (подключён в index.html) */
+  --font-sans: "Noto Sans Georgian", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-slate-800 antialiased;
+  }
+}
