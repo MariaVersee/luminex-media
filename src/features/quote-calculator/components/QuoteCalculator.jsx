@@ -2,29 +2,16 @@ import { useEffect, useMemo } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useSearchParams } from 'react-router-dom';
-import { useProductsStore } from '@/features/products';
+import { FormField, Input, Select } from '@/components/ui';
+import { useProductList } from '@/features/products';
 import { formatGel } from '@/utils/format';
 import { PRICING } from '@/config/pricing';
 import { quoteSchema } from '../schemas/quoteSchema';
 import { calculateQuote } from '../utils/calculateQuote';
 import { QuoteResult } from './QuoteResult';
 
-const inputClass =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none disabled:bg-slate-100';
-
 /** Пустое поле → undefined (Yup покажет ошибку), иначе строку превращаем в число */
 const toNumber = (value) => (value === '' || value === null ? undefined : Number(value));
-
-/** Подпись + поле + текст ошибки — повторяется у каждого поля */
-function Field({ label, error, children }) {
-  return (
-    <label className="block">
-      <span className="mb-1 block text-sm font-medium text-slate-700">{label}</span>
-      {children}
-      {error && <span className="mt-1 block text-sm text-red-600">{error.message}</span>}
-    </label>
-  );
-}
 
 /**
  * Калькулятор считает «вживую»: результат обновляется при каждом изменении поля,
@@ -36,14 +23,8 @@ function Field({ label, error, children }) {
 export function QuoteCalculator() {
   const [searchParams] = useSearchParams();
 
-  // Список плёнок берём из store feature products (через её публичный API)
-  const products = useProductsStore((state) => state.products);
-  const fetchProducts = useProductsStore((state) => state.fetchProducts);
-
-  useEffect(() => {
-    // Если пользователь пришёл не из каталога, продукты ещё не загружены
-    if (products.length === 0) fetchProducts();
-  }, [products.length, fetchProducts]);
+  // Список плёнок — из feature products (загрузится, если ещё не загружен)
+  const products = useProductList();
 
   const {
     register,
@@ -87,42 +68,45 @@ export function QuoteCalculator() {
         <h2 className="text-lg font-semibold text-slate-900">ვიტრინის პარამეტრები</h2>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="სიგანე (მ)" error={errors.width}>
-            <input
+          <FormField label="სიგანე (მ)" error={errors.width}>
+            <Input
               type="number"
               step="0.1"
-              className={inputClass}
+              aria-invalid={!!errors.width}
               {...register('width', { setValueAs: toNumber })}
             />
-          </Field>
-          <Field label="სიმაღლე (მ)" error={errors.height}>
-            <input
+          </FormField>
+          <FormField label="სიმაღლე (მ)" error={errors.height}>
+            <Input
               type="number"
               step="0.1"
-              className={inputClass}
+              aria-invalid={!!errors.height}
               {...register('height', { setValueAs: toNumber })}
             />
-          </Field>
+          </FormField>
         </div>
 
-        <Field label="LED ფირი" error={errors.productId}>
-          <select className={inputClass} {...register('productId', { setValueAs: toNumber })}>
+        <FormField label="LED ფირი" error={errors.productId}>
+          <Select
+            aria-invalid={!!errors.productId}
+            {...register('productId', { setValueAs: toNumber })}
+          >
             <option value="">— აირჩიეთ ფირი —</option>
             {products.map((product) => (
               <option key={product.id} value={product.id}>
                 {product.name} · {formatGel(product.pricePerSqm)} / მ²
               </option>
             ))}
-          </select>
-        </Field>
+          </Select>
+        </FormField>
 
-        <Field label="ეკრანის მუშაობა დღეში (სთ)" error={errors.hoursPerDay}>
-          <input
+        <FormField label="ეკრანის მუშაობა დღეში (სთ)" error={errors.hoursPerDay}>
+          <Input
             type="number"
-            className={inputClass}
+            aria-invalid={!!errors.hoursPerDay}
             {...register('hoursPerDay', { setValueAs: toNumber })}
           />
-        </Field>
+        </FormField>
 
         <div className="space-y-3 rounded-xl bg-slate-50 p-4">
           <label className="flex items-center gap-3">
@@ -137,14 +121,14 @@ export function QuoteCalculator() {
             </span>
           </label>
 
-          <Field label="ვიდეოების რაოდენობა" error={errors.videosCount}>
-            <input
+          <FormField label="ვიდეოების რაოდენობა" error={errors.videosCount}>
+            <Input
               type="number"
-              className={inputClass}
+              aria-invalid={!!errors.videosCount}
               disabled={!values.include3dContent}
               {...register('videosCount', { setValueAs: toNumber })}
             />
-          </Field>
+          </FormField>
         </div>
       </form>
 
