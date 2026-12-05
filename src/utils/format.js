@@ -24,3 +24,19 @@ export function formatNumber(value, fractionDigits = 0) {
     .format(value)
     .replaceAll(',', ' ');
 }
+
+const dateFormatter = new Intl.DateTimeFormat('ka-GE', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+});
+
+/**
+ * '2026-12-05T18:53:27.076Z' → дата и время в часовом поясе пользователя.
+ * @param {string} isoString
+ */
+export function formatDate(isoString) {
+  return dateFormatter.format(new Date(isoString));
+}

@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { ROUTES } from '@/config/routes';
+import { useAuthStore } from '@/features/auth';
 
 // Меню описано данными, а не вёрсткой: чтобы добавить пункт, достаточно добавить объект
 const NAV_ITEMS = [
@@ -17,6 +18,8 @@ const navLinkClass = ({ isActive }) =>
   isActive ? 'font-semibold text-brand-600' : 'text-slate-600 hover:text-brand-600';
 
 export function Header() {
+  const user = useAuthStore((state) => state.user);
+
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4">
@@ -33,11 +36,12 @@ export function Header() {
           ))}
         </nav>
 
+        {/* Залогиненному показываем вход в панель вместо «შესვლა» */}
         <Link
-          to={ROUTES.LOGIN}
+          to={user ? ROUTES.ADMIN : ROUTES.LOGIN}
           className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600"
         >
-          შესვლა
+          {user ? 'პანელი' : 'შესვლა'}
         </Link>
       </div>
     </header>

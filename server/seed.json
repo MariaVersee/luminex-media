@@ -4,14 +4,14 @@
       "id": 1,
       "email": "admin@luminex.ge",
       "password": "admin123",
-      "name": "ადმინისტრატორი",
+      "name": "ლუკა მამულაშვილი",
       "role": "admin"
     },
     {
       "id": 2,
       "email": "manager@luminex.ge",
       "password": "manager123",
-      "name": "მენეჯერი",
+      "name": "ნინო გელაშვილი",
       "role": "manager"
     }
   ],
