@@ -34,7 +34,7 @@ export function AdminLayout() {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="flex flex-col bg-surface-dark p-4 md:w-60">
-        <p className="mb-6 text-lg font-bold text-white">Luminex Admin</p>
+        <p className="mb-6 font-display text-lg font-bold text-white">Luminex Admin</p>
         <nav className="space-y-1">
           {ADMIN_NAV.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end} className={linkClass}>

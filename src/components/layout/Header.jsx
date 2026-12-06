@@ -23,7 +23,7 @@ export function Header() {
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-        <Link to={ROUTES.HOME} className="text-xl font-bold text-slate-900">
+        <Link to={ROUTES.HOME} className="font-display text-xl font-bold text-slate-900">
           Luminex<span className="text-brand-500">Media</span>
         </Link>
 

@@ -21,7 +21,7 @@ export function ProductCard({ product }) {
     <article className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
       {/* Пока фото нет — «LED-заглушка» с Pixel Pitch */}
       <div className="relative flex h-40 items-center justify-center bg-surface-dark">
-        <span className="text-4xl font-bold text-brand-300 drop-shadow-[0_0_12px_rgba(6,182,212,0.8)]">
+        <span className="font-display text-4xl font-bold text-brand-300 drop-shadow-[0_0_12px_rgba(6,182,212,0.8)]">
           P{product.pixelPitch}
         </span>
         {product.isFeatured && (
@@ -32,7 +32,7 @@ export function ProductCard({ product }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-semibold text-slate-900">{product.name}</h3>
+        <h3 className="font-display text-lg font-semibold text-slate-900">{product.name}</h3>
         <p className="mt-2 line-clamp-2 text-sm text-slate-500">{product.description}</p>
 
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
@@ -58,7 +58,7 @@ export function ProductCard({ product }) {
         {/* mt-auto прижимает цену к низу карточки — карточки в ряду выровнены */}
         <div className="mt-auto flex items-end justify-between pt-5">
           <p>
-            <span className="text-xl font-bold text-slate-900">
+            <span className="font-display text-xl font-bold text-slate-900">
               {formatGel(product.pricePerSqm)}
             </span>
             <span className="text-sm text-slate-500"> / მ²</span>

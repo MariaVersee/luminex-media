@@ -1,13 +1,18 @@
 import { create } from 'zustand';
-import { getProducts } from '../api/productsApi';
+import {
+  createProduct as createProductRequest,
+  deleteProduct as deleteProductRequest,
+  getProducts,
+  updateProduct as updateProductRequest,
+} from '../api/productsApi';
 import { INITIAL_FILTERS } from '../constants';
 
 /**
- * Zustand store каталога.
+ * Zustand store продуктов — общий для каталога и админки.
+ * Поэтому продукт, добавленный в админке, сразу появляется в каталоге.
  *
  * Храним только «исходные» данные: список с сервера, статус загрузки и фильтры.
- * Отфильтрованный список НЕ храним — он вычисляется из products + filters
- * (см. hooks/useProducts.js). Правило: что можно вычислить, то не храним.
+ * Отфильтрованный список НЕ храним — он вычисляется (см. hooks/useProducts.js).
  */
 export const useProductsStore = create((set) => ({
   products: [],
@@ -30,4 +35,29 @@ export const useProductsStore = create((set) => ({
   setFilter: (key, value) => set((state) => ({ filters: { ...state.filters, [key]: value } })),
 
   resetFilters: () => set({ filters: INITIAL_FILTERS }),
+
+  // ---------- CRUD для админки ----------
+  // Ошибку НЕ ловим здесь, а пробрасываем (throw) — её покажет форма,
+  // которая вызвала действие, прямо рядом с кнопкой «Сохранить».
+
+  createProduct: async (product) => {
+    const created = await createProductRequest({
+      ...product,
+      image: null,
+      createdAt: new Date().toISOString(),
+    });
+    set((state) => ({ products: [...state.products, created] }));
+  },
+
+  updateProduct: async (id, changes) => {
+    const updated = await updateProductRequest(id, changes);
+    set((state) => ({
+      products: state.products.map((product) => (product.id === id ? updated : product)),
+    }));
+  },
+
+  deleteProduct: async (id) => {
+    await deleteProductRequest(id);
+    set((state) => ({ products: state.products.filter((product) => product.id !== id) }));
+  },
 }));

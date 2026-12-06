@@ -35,7 +35,7 @@ export function QuoteResult({ quote, productId }) {
 
       <div className="border-t border-white/10 pt-4">
         <p className="text-sm">სავარაუდო ბიუჯეტი</p>
-        <p className="text-4xl font-bold text-brand-300">{formatGel(quote.total)}</p>
+        <p className="font-display text-4xl font-bold text-brand-300">{formatGel(quote.total)}</p>
       </div>
 
       <div className="rounded-xl bg-white/5 p-4 text-sm">

@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 export default function NotFoundPage() {
   return (
     <section className="py-20 text-center">
-      <p className="text-6xl font-bold text-brand-500">404</p>
+      <p className="font-display text-6xl font-bold text-brand-500">404</p>
       <h1 className="mt-4 text-2xl font-semibold text-slate-900">გვერდი ვერ მოიძებნა</h1>
       <Link to="/" className="mt-6 inline-block text-brand-600 hover:underline">
         ← მთავარზე დაბრუნება

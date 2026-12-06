@@ -1,8 +1,9 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* Дизайн-токены проекта.
    Всё, что объявлено в @theme, автоматически становится классами:
-   --color-brand-500 → bg-brand-500, text-brand-500, border-brand-500 ... */
+   --color-brand-500 → bg-brand-500, text-brand-500, border-brand-500 ...
+   --font-display    → класс font-display */
 @theme {
   /* Фирменный цвет Luminex: «электрический» голубой, ассоциация с LED */
   --color-brand-50: #ecfeff;
@@ -15,8 +16,14 @@
   /* Тёмный фон для showcase-секций (свечение LED лучше видно на тёмном) */
   --color-surface-dark: #0b1120;
 
-  /* Шрифт с поддержкой грузинского алфавита (подключён в index.html) */
-  --font-sans: "Noto Sans Georgian", ui-sans-serif, system-ui, sans-serif;
+  /* Шрифты подключены локально через npm (@fontsource) в main.jsx —
+     работают без интернета, в том числе на защите.
+
+     FiraGO — основной: хорошо нарисованный грузинский + латиница.
+     Unbounded — акцентный «футуристичный» шрифт для логотипа, цифр и цен.
+     В Unbounded нет грузинских букв: браузер возьмёт их из FiraGO (второй в списке). */
+  --font-sans: 'FiraGO', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Unbounded', 'FiraGO', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
