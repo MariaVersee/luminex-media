@@ -13,10 +13,9 @@ import NotFoundPage from '@/pages/NotFoundPage';
 import DashboardPage from '@/pages/admin/DashboardPage';
 import RequestsPage from '@/pages/admin/RequestsPage';
 import ProductsAdminPage from '@/pages/admin/ProductsAdminPage';
-import CasesAdminPage from '@/pages/admin/CasesAdminPage';
 
 export const router = createBrowserRouter([
-  // Публичная часть: у всех дочерних страниц общий MainLayout (шапка + футер)
+  // საჯარო ნაწილი: ყველა გვერდს საერთო MainLayout აქვს (ჰედერი + ფუტერი)
   {
     element: <MainLayout />,
     children: [
@@ -25,12 +24,11 @@ export const router = createBrowserRouter([
       { path: ROUTES.CALCULATOR, element: <CalculatorPage /> },
       { path: ROUTES.CONSULTATION, element: <ConsultationPage /> },
       { path: ROUTES.LOGIN, element: <LoginPage /> },
-      { path: '*', element: <NotFoundPage /> }, // любой неизвестный адрес
+      { path: '*', element: <NotFoundPage /> }, // ნებისმიერი უცნობი მისამართი
     ],
   },
 
-  // Админка: ProtectedRoute оборачивает ВСЮ ветку один раз,
-  // поэтому каждую страницу отдельно защищать не нужно
+  // ადმინკა: ProtectedRoute მთელ შტოს ერთხელ ფარავს - თითო გვერდის ცალკე დაცვა საჭირო არ არის
   {
     path: ROUTES.ADMIN,
     element: (
@@ -39,10 +37,9 @@ export const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
-      { index: true, element: <DashboardPage /> }, // index = сам /admin
-      { path: 'requests', element: <RequestsPage /> }, // относительный путь → /admin/requests
+      { index: true, element: <DashboardPage /> }, // index = თავად /admin
+      { path: 'requests', element: <RequestsPage /> }, // ფარდობითი გზა → /admin/requests
       { path: 'products', element: <ProductsAdminPage /> },
-      { path: 'cases', element: <CasesAdminPage /> },
     ],
   },
 ]);

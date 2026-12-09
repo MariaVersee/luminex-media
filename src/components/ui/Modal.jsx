@@ -1,16 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
-/**
- * Модальное окно на встроенном HTML-элементе <dialog>.
- * Браузер сам даёт: затемнение фона (::backdrop), закрытие по Esc,
- * удержание фокуса внутри окна. Библиотеки не нужны.
- *
- * @param {{ isOpen: boolean, onClose: () => void, title: string, children: React.ReactNode }} props
- */
+// მოდალური ფანჯარა ჩაშენებულ <dialog>-ზე: ფონის დაბნელება, Esc და ფოკუსი - ბრაუზერისგან
 export function Modal({ isOpen, onClose, title, children }) {
+  const { t } = useTranslation();
   const dialogRef = useRef(null);
 
-  // React управляет пропом isOpen, а <dialog> открывается методами showModal()/close()
+  // isOpen-ს React მართავს, <dialog> კი showModal()/close() მეთოდებით იხსნება
   useEffect(() => {
     const dialog = dialogRef.current;
     if (isOpen && !dialog.open) dialog.showModal();
@@ -20,21 +16,21 @@ export function Modal({ isOpen, onClose, title, children }) {
   return (
     <dialog
       ref={dialogRef}
-      onClose={onClose} // срабатывает и при Esc
-      className="m-auto w-full max-w-2xl rounded-2xl p-0 shadow-xl backdrop:bg-slate-900/60"
+      onClose={onClose} // Esc-ზეც მუშაობს
+      className="m-auto w-full max-w-2xl rounded-2xl bg-surface p-0 text-fg shadow-xl backdrop:bg-slate-900/60"
     >
-      <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-        <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+      <div className="flex items-center justify-between border-b border-line px-6 py-4">
+        <h2 className="text-lg font-semibold text-fg">{title}</h2>
         <button
           type="button"
           onClick={onClose}
-          aria-label="დახურვა"
-          className="text-2xl leading-none text-slate-400 hover:text-slate-700"
+          aria-label={t('common.close')}
+          className="text-2xl leading-none text-subtle hover:text-fg-soft"
         >
           ×
         </button>
       </div>
-      {/* Содержимое рендерим только когда окно открыто — форма каждый раз «свежая» */}
+      {/* შიგთავსს მხოლოდ ღია ფანჯარაში ვხატავთ - ფორმა ყოველ ჯერზე „ახალია“ */}
       <div className="max-h-[75vh] overflow-y-auto px-6 py-5">{isOpen && children}</div>
     </dialog>
   );

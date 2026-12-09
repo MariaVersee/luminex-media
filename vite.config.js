@@ -12,7 +12,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      // '@' → абсолютный путь к папке src: import { X } from '@/components/...'
+      // '@' → src საქაღალდის აბსოლუტური გზა: import { X } from '@/components/...'
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },

@@ -1,0 +1,315 @@
+{
+  "common": {
+    "all": "All",
+    "loading": "Loading…",
+    "delete": "Delete",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "save": "Save",
+    "add": "Add",
+    "sending": "Sending…",
+    "close": "Close",
+    "retry": "Try again",
+    "optional": "Optional",
+    "perSqm": "/ m²"
+  },
+  "units": {
+    "m": "m",
+    "mm": "mm",
+    "sqm": "m²",
+    "wPerSqm": "W/m²",
+    "kgPerSqm": "kg/m²",
+    "kwh": "kWh",
+    "hours": "h"
+  },
+  "nav": {
+    "home": "Home",
+    "catalog": "Catalog",
+    "calculator": "Calculator",
+    "consultation": "Consultation",
+    "login": "Log in",
+    "panel": "Dashboard",
+    "mainMenu": "Main menu"
+  },
+  "preferences": {
+    "language": "Language",
+    "toDark": "Dark theme",
+    "toLight": "Light theme"
+  },
+  "footer": {
+    "tagline": "Transparent LED film for business: measurement, import, installation and content production.",
+    "navigation": "Navigation",
+    "navigationLabel": "Footer navigation",
+    "contact": "Contact",
+    "follow": "Follow us",
+    "address": "Saburtalo, Tbilisi, Georgia",
+    "hours": "Mon-Fri: 10:00-19:00",
+    "calculator": "Price calculator",
+    "rights": "All rights reserved."
+  },
+  "home": {
+    "title": "Home",
+    "subtitle": "Transparent LED film for business",
+    "hero": {
+      "badge": "Transparent LED film · Tbilisi",
+      "title": "Turn your storefront into a screen that hides nothing",
+      "subtitle": "Ultra-thin LED film sticks straight onto glass: passers-by see dynamic ads, while the storefront stays transparent from inside.",
+      "ctaCalculator": "Calculate the price",
+      "ctaConsultation": "Free measurement"
+    },
+    "stats": {
+      "thin": "Thickness",
+      "thinValue": "≤ 2 mm",
+      "transparency": "Transparency",
+      "transparencyValue": "up to 85%",
+      "energy": "Energy savings",
+      "energyValue": "40-50%",
+      "pitch": "Pixel Pitch",
+      "pitchValue": "P3.9-P10"
+    },
+    "demo": {
+      "title": "See how it works",
+      "subtitle": "Drag the slider: plain glass on the left, glass with LED film on the right. Pick a Pixel Pitch to see how transparency changes.",
+      "before": "Plain glass",
+      "after": "With LED film",
+      "slider": "Comparison slider",
+      "ad": "New collection",
+      "pitchHint": "{{value}}% transparency. The larger the pitch, the more you see through the glass",
+      "photoNote": "Photo: Unsplash"
+    },
+    "advantagesTitle": "Why LED film",
+    "advantages": [
+      {
+        "title": "Ultra-thin",
+        "text": "Up to 2 mm thick, applied to existing glass with no structural changes."
+      },
+      {
+        "title": "Transparent",
+        "text": "Up to 85% transparency: daylight and the view into the store are preserved."
+      },
+      {
+        "title": "Energy-efficient",
+        "text": "40-50% lower power use than a conventional LED screen."
+      },
+      {
+        "title": "Remote control",
+        "text": "Manage content through a cloud system from your phone or computer."
+      }
+    ],
+    "segmentsTitle": "Who it’s for",
+    "segmentsSubtitle": "Choose a segment to see the films that suit it",
+    "segmentsCta": "View films",
+    "processTitle": "How we work",
+    "process": [
+      {
+        "title": "Measurement",
+        "text": "We visit your site and measure the storefront."
+      },
+      {
+        "title": "Import",
+        "text": "The film is produced to your exact dimensions."
+      },
+      {
+        "title": "Installation",
+        "text": "Professional installation and setup."
+      },
+      {
+        "title": "Cloud control",
+        "text": "We set up the remote management system."
+      },
+      {
+        "title": "3D content",
+        "text": "We produce dynamic and 3D videos."
+      }
+    ],
+    "cta": {
+      "title": "How much would your storefront cost?",
+      "text": "Average price: 2,500 ₾ / m², including import, installation and setup. Calculate it for your exact size.",
+      "calculator": "Calculator",
+      "consultation": "Consultation"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "← Back to home"
+  },
+  "catalog": {
+    "title": "Catalog",
+    "subtitle": "Transparent LED film from P3.9 to P10. Choose the right one for your storefront",
+    "segment": "Segment",
+    "allSegments": "All segments",
+    "transparency": "Transparency",
+    "anyTransparency": "Any",
+    "minTransparency": "{{value}}% and above",
+    "resetFilters": "Clear filters",
+    "found": "Found {{count}} / {{total}}",
+    "empty": "No products match these filters.",
+    "popular": "Popular",
+    "calculate": "Calculate →"
+  },
+  "product": {
+    "name": "Name",
+    "transparency": "Transparency",
+    "brightness": "Brightness",
+    "thickness": "Thickness",
+    "weight": "Weight",
+    "power": "Power use",
+    "viewingDistance": "Min. viewing distance",
+    "price": "Price",
+    "segments": "Segments",
+    "description": "Description",
+    "descriptionIn": "Description ({{language}})",
+    "descriptionHint": "20-500 characters",
+    "descriptionOptionalHint": "Optional. If empty, the Georgian text is shown",
+    "featured": "Popular (shown with a badge in the catalog)",
+    "image": "Photo",
+    "imageHint": "Path from public/ (e.g. /images/products/p6.jpg) or a URL"
+  },
+  "calculator": {
+    "title": "Price calculator",
+    "subtitle": "Enter your storefront size to get an estimated budget and energy savings",
+    "parameters": "Storefront parameters",
+    "width": "Width (m)",
+    "height": "Height (m)",
+    "film": "LED film",
+    "chooseFilm": "Choose a film",
+    "hoursPerDay": "Screen hours per day (h)",
+    "content3d": "3D / dynamic content production ({{price}} / video)",
+    "videosCount": "Number of videos",
+    "placeholder": "Fill in the fields and the result will appear here",
+    "area": "Area",
+    "filmCost": "Film (import, installation, setup)",
+    "contentCost": "3D content",
+    "budget": "Estimated budget",
+    "energyTitle": "⚡ Energy savings per year",
+    "energyText": "The film uses ≈ {{film}} kWh, a conventional LED screen ≈ {{conventional}} kWh.",
+    "energySaving": "Savings: ≈ {{kwh}} kWh / {{money}}",
+    "requestMeasurement": "Request a measurement",
+    "disclaimer": "* This is an estimate. The exact price is set after an on-site measurement."
+  },
+  "consultation": {
+    "title": "Request a consultation",
+    "subtitle": "Leave a request and we will get in touch",
+    "company": "Company",
+    "companyName": "Company name",
+    "companyCode": "Company ID",
+    "companyCodeHint": "9 digits",
+    "segment": "Segment",
+    "choose": "Choose",
+    "area": "Estimated area (m²)",
+    "preferredFilm": "Preferred film",
+    "notSure": "Not sure yet",
+    "contactPerson": "Contact person",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "phoneHint": "5XX XX XX XX",
+    "email": "Email",
+    "comment": "Comment",
+    "commentHint": "Optional, max. 500 characters",
+    "consent": "I agree to the processing of my personal data to review this request",
+    "submit": "Send request",
+    "successTitle": "Request received!",
+    "successText": "Our manager will contact you within 24 hours.",
+    "newRequest": "New request",
+    "nextTitle": "What happens next?",
+    "steps": [
+      {
+        "title": "A call within 24 hours",
+        "text": "A manager will contact you to clarify the details."
+      },
+      {
+        "title": "Free measurement",
+        "text": "We visit your site and measure the storefront."
+      },
+      {
+        "title": "Offer",
+        "text": "We send you the exact price and installation timeline."
+      }
+    ]
+  },
+  "auth": {
+    "title": "Log in",
+    "subtitle": "Manager dashboard",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Log in"
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "requests": "Requests",
+    "products": "Products",
+    "logout": "Log out",
+    "backToSite": "← Back to site",
+    "roles": {
+      "admin": "Administrator",
+      "manager": "Manager"
+    },
+    "greeting": "Hello, {{name}}!",
+    "overview": "Overview of incoming requests",
+    "latestRequests": "Latest requests",
+    "viewAll": "View all →",
+    "requestsSubtitle": "Change the status when a request moves to the next stage",
+    "noRequests": "No requests",
+    "confirmDeleteRequest": "Delete the request from {{name}}?",
+    "changeStatus": "Change status",
+    "companyCodeShort": "ID",
+    "columns": {
+      "company": "Company",
+      "contact": "Contact",
+      "segmentFilm": "Segment / film",
+      "area": "Area",
+      "date": "Date",
+      "status": "Status",
+      "name": "Name",
+      "pitch": "Pitch",
+      "transparency": "Transparency",
+      "pricePerSqm": "Price / m²",
+      "featured": "Popular"
+    },
+    "stats": {
+      "total": "Total requests",
+      "totalArea": "Total area"
+    },
+    "productsTitle": "Product management",
+    "productsSubtitle": "Changes appear in the catalog immediately",
+    "newProduct": "+ New product",
+    "newProductTitle": "New product",
+    "editProductTitle": "Edit product",
+    "noProducts": "No products yet. Add the first one",
+    "confirmDeleteProduct": "Delete “{{name}}”?"
+  },
+  "status": {
+    "new": "New",
+    "measuring": "Measuring",
+    "offer_sent": "Offer sent",
+    "completed": "Completed"
+  },
+  "segments": {
+    "mall": "Shopping malls",
+    "retail": "Brand stores",
+    "auto": "Car dealerships",
+    "bank": "Banks",
+    "office": "Business centers"
+  },
+  "validation": {
+    "required": "Required field",
+    "number": "Enter a number",
+    "choose": "Choose a value",
+    "min": "Minimum {{min}}",
+    "max": "Maximum {{max}}",
+    "minLength": "At least {{min}} characters",
+    "maxLength": "At most {{max}} characters",
+    "segmentsMin": "Choose at least one segment",
+    "companyCode": "The ID must be exactly 9 digits",
+    "phone": "Format: 5XX XX XX XX",
+    "email": "Invalid email format",
+    "consent": "Consent is required"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "timeout": "The server is not responding. Please try later.",
+    "network": "Could not connect to the server.",
+    "notFound": "The requested data was not found.",
+    "invalidCredentials": "Incorrect email or password"
+  }
+}

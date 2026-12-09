@@ -23,8 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 
-# json-server: «живая» база, создаётся из server/seed.json через npm run db:reset
+# json-server: „ცოცხალი“ ბაზა, იქმნება server/seed.json-იდან (npm run db:reset)
 server/db.json
 
-# переменные окружения (в Git храним только .env.example)
+# გარემოს ცვლადები (Git-ში მხოლოდ .env.example ინახება)
 .env

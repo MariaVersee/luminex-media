@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { RequestsStats, RequestsTable, useRequestsStore } from '@/features/consultation-requests';
 import { useAuthStore } from '@/features/auth';
 import { ROUTES } from '@/config/routes';
 
-/**
- * Обзор для менеджера: статистика по статусам + 5 последних заявок.
- */
+// მენეჯერის მიმოხილვა: სტატისტიკა სტატუსების მიხედვით + 5 ბოლო განაცხადი
 export default function DashboardPage() {
+  const { t } = useTranslation();
   const user = useAuthStore((state) => state.user);
   const requests = useRequestsStore((state) => state.requests);
   const isLoading = useRequestsStore((state) => state.isLoading);
@@ -21,25 +21,29 @@ export default function DashboardPage() {
   return (
     <section className="space-y-8">
       <header>
-        <h1 className="text-2xl font-bold text-slate-900">გამარჯობა, {user?.name}!</h1>
-        <p className="text-slate-500">შემოსული განაცხადების მიმოხილვა</p>
+        <h1 className="text-2xl font-bold text-fg">{t('admin.greeting', { name: user?.name })}</h1>
+        <p className="text-muted">{t('admin.overview')}</p>
       </header>
 
-      {error && <p className="rounded-lg bg-red-50 p-3 text-red-700">{error}</p>}
+      {error && (
+        <p className="rounded-lg bg-red-50 p-3 text-red-700 dark:bg-red-500/10 dark:text-red-300">
+          {t(error)}
+        </p>
+      )}
       {isLoading && requests.length === 0 ? (
-        <p className="text-slate-500">იტვირთება…</p>
+        <p className="text-muted">{t('common.loading')}</p>
       ) : (
         <>
           <RequestsStats requests={requests} />
 
           <div>
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-slate-900">ბოლო განაცხადები</h2>
+              <h2 className="text-lg font-semibold text-fg">{t('admin.latestRequests')}</h2>
               <Link to={ROUTES.ADMIN_REQUESTS} className="text-sm text-brand-600 hover:underline">
-                ყველა →
+                {t('admin.viewAll')}
               </Link>
             </div>
-            {/* Список с сервера уже отсортирован: новые сверху */}
+            {/* სერვერის სია უკვე დალაგებულია: ახლები ზემოთ */}
             <RequestsTable requests={requests.slice(0, 5)} compact />
           </div>
         </>

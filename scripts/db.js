@@ -1,14 +1,11 @@
 /**
- * Управление локальной базой json-server.
+ * json-server-ის ლოკალური ბაზის მართვა.
+ * server/seed.json - „საწყისი“ მონაცემები (Git-ში); server/db.json - „ცოცხალი“ ბაზა (.gitignore-ში).
  *
- * server/seed.json — «эталонные» данные, хранятся в Git.
- * server/db.json   — «живая» база: json-server меняет её при каждом POST/PATCH/DELETE,
- *                    поэтому она в .gitignore.
+ *   node scripts/db.js init   → db.json-ის შექმნა seed.json-იდან, თუ ჯერ არ არსებობს
+ *   node scripts/db.js reset  → db.json-ის გადაწერა seed.json-ის მონაცემებით
  *
- *   node scripts/db.js init   → создать db.json из seed.json, только если его ещё нет
- *   node scripts/db.js reset  → перезаписать db.json данными из seed.json
- *
- * Написано на Node, а не через `cp`, чтобы одинаково работало на Windows, macOS и Linux.
+ * Node-ზეა დაწერილი (და არა `cp`-ით), რომ Windows-ზე, macOS-სა და Linux-ზე ერთნაირად იმუშაოს.
  */
 import { copyFileSync, existsSync } from 'node:fs';
 import process from 'node:process';
@@ -19,15 +16,15 @@ const command = process.argv[2];
 
 if (command === 'init') {
   if (existsSync(DB)) {
-    console.log(`✓ ${DB} уже существует`);
+    console.log(`✓ ${DB} უკვე არსებობს`);
   } else {
     copyFileSync(SEED, DB);
-    console.log(`✓ ${DB} создан из ${SEED}`);
+    console.log(`✓ ${DB} შეიქმნა ${SEED}-იდან`);
   }
 } else if (command === 'reset') {
   copyFileSync(SEED, DB);
-  console.log(`✓ ${DB} сброшен к данным из ${SEED}`);
+  console.log(`✓ ${DB} დაბრუნდა ${SEED}-ის მონაცემებზე`);
 } else {
-  console.error('Использование: node scripts/db.js <init|reset>');
+  console.error('გამოყენება: node scripts/db.js <init|reset>');
   process.exit(1);
 }

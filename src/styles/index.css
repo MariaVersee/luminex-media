@@ -1,11 +1,11 @@
 @import 'tailwindcss';
 
-/* Дизайн-токены проекта.
-   Всё, что объявлено в @theme, автоматически становится классами:
-   --color-brand-500 → bg-brand-500, text-brand-500, border-brand-500 ...
-   --font-display    → класс font-display */
+/* მუქი თემა ირთვება .dark კლასით <html>-ზე (სვამს App.jsx). dark:… მუშაობს .dark-ის შიგნით */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* დიზაინ-ტოკენები: @theme-ში ყველაფერი კლასად იქცევა (--color-brand-500 → bg-brand-500) */
 @theme {
-  /* Фирменный цвет Luminex: «электрический» голубой, ассоциация с LED */
+  /* Luminex-ის ფირმული ფერი: „ელექტრო“ ცისფერი, LED-ის ასოციაცია */
   --color-brand-50: #ecfeff;
   --color-brand-100: #cffafe;
   --color-brand-300: #67e8f9;
@@ -13,21 +13,95 @@
   --color-brand-600: #0891b2;
   --color-brand-700: #0e7490;
 
-  /* Тёмный фон для showcase-секций (свечение LED лучше видно на тёмном) */
+  /* ყოველთვის მუქი ფონი (ფუტერი, ადმინ-მენიუ, კალკულატორის შედეგი) */
   --color-surface-dark: #0b1120;
 
-  /* Шрифты подключены локально через npm (@fontsource) в main.jsx —
-     работают без интернета, в том числе на защите.
+  /* სემანტიკური ფერები: ფონი, ტექსტი, ხაზი. .dark-ში იგივე სახელები მუქ მნიშვნელობებს იღებს */
+  --color-surface: #ffffff; /* გვერდისა და ბარათების ფონი */
+  --color-surface-muted: #f8fafc; /* მკრთალი ფონი (ცხრილის თავი) */
+  --color-surface-sunken: #f1f5f9; /* „ჩაღრმავებული“ (hover, ჩონჩხები) */
+  --color-fg: #0f172a; /* ძირითადი ტექსტი */
+  --color-fg-soft: #334155; /* ველების წარწერები */
+  --color-muted: #64748b; /* მეორეხარისხოვანი ტექსტი */
+  --color-subtle: #94a3b8; /* მინიშნებები */
+  --color-line: #e2e8f0; /* ჩარჩოები და გამყოფები */
+  --color-line-strong: #cbd5e1; /* ველების ჩარჩოები */
 
-     FiraGO — основной: хорошо нарисованный грузинский + латиница.
-     Unbounded — акцентный «футуристичный» шрифт для логотипа, цифр и цен.
-     В Unbounded нет грузинских букв: браузер возьмёт их из FiraGO (второй в списке). */
+  /* შრიფტები (@fontsource, main.jsx). FiraGO - ძირითადი; Unbounded - ლოგო, ციფრები, ფასები
+     (ქართულ ასოებს Unbounded-ში FiraGO ანაცვლებს) */
   --font-sans: 'FiraGO', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Unbounded', 'FiraGO', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  /* მუქი თემა: იმავე ცვლადებს ახალ მნიშვნელობებს ვაძლევთ */
+  .dark {
+    /* color-scheme: ბრაუზერი სისტემურ ელემენტებს (სიები, სქროლბარები) თავად გაამუქებს */
+    color-scheme: dark;
+
+    --color-surface: #0f172a;
+    --color-surface-muted: #1e293b;
+    --color-surface-sunken: #1e293b;
+    --color-fg: #f1f5f9;
+    --color-fg-soft: #cbd5e1;
+    --color-muted: #94a3b8;
+    --color-subtle: #64748b;
+    --color-line: #1e293b;
+    --color-line-strong: #334155;
+
+    /* ბრენდის ღია ტონები მუქ ფონზე მუქდება და პირიქით */
+    --color-brand-50: #083344;
+    --color-brand-100: #164e63;
+    --color-brand-600: #22d3ee;
+    --color-brand-700: #a5f3fc;
+  }
+
   body {
-    @apply bg-white font-sans text-slate-800 antialiased;
+    @apply bg-surface font-sans text-fg antialiased transition-colors duration-300;
+  }
+}
+
+/* ── LED-ეფექტები მთავარი გვერდისა და ბარათებისთვის ── */
+@layer components {
+  /* „დიოდების“ ბადე: წერტილები 14px ბიჯით */
+  .led-grid {
+    background-image: radial-gradient(circle, rgb(103 232 249 / 0.35) 1px, transparent 1.6px);
+    background-size: 14px 14px;
+  }
+
+  /* „ვიდეო“ LED-ფირზე: მოძრავი გრადიენტი */
+  .led-content {
+    background: linear-gradient(90deg, #06b6d4, #8b5cf6, #ec4899, #06b6d4);
+    background-size: 200% 100%;
+    animation: led-flow 6s linear infinite;
+  }
+
+  /* სათადარიგო „ვიტრინა“, თუ ფოტო ჯერ არ არის */
+  .store-scene {
+    background:
+      radial-gradient(ellipse at 25% 65%, rgb(245 158 11 / 0.35), transparent 45%),
+      radial-gradient(ellipse at 70% 35%, rgb(253 230 138 / 0.25), transparent 40%),
+      radial-gradient(ellipse at 55% 80%, rgb(244 114 182 / 0.2), transparent 40%),
+      linear-gradient(180deg, #1e293b, #0b1120);
+  }
+}
+
+@keyframes led-flow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+/* ვითვალისწინებთ სისტემის პარამეტრს „მოძრაობის შემცირება“ */
+@media (prefers-reduced-motion: reduce) {
+  .led-content {
+    animation: none;
   }
 }

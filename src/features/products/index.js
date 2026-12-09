@@ -1,9 +1,7 @@
-// Публичный API feature «products»: снаружи импортируем только отсюда
-export { ProductFilters } from './components/ProductFilters';
-export { ProductGrid } from './components/ProductGrid';
-export { ProductCard } from './components/ProductCard';
-export { ProductForm } from './components/ProductForm';
-export { ProductsTable } from './components/ProductsTable';
-export { useProductsStore } from './store/useProductsStore';
-export { useProductList } from './hooks/useProductList';
-export { PIXEL_PITCH_OPTIONS } from './constants';
+// feature «products»-ის საჯარო API: გარედან მხოლოდ აქედან ვაიმპორტებთ
+export { ProductFilters } from './ProductFilters';
+export { ProductGrid } from './ProductGrid';
+export { ProductForm } from './ProductForm';
+export { ProductsTable } from './ProductsTable';
+export { useProductsStore } from './useProductsStore';
+export { useProductList } from './useProducts';

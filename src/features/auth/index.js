@@ -1,4 +1,4 @@
-// Публичный API feature «auth»: снаружи импортируем только отсюда
-export { ProtectedRoute } from './components/ProtectedRoute';
-export { LoginForm } from './components/LoginForm';
-export { useAuthStore } from './store/useAuthStore';
+// feature «auth»-ის საჯარო API: გარედან მხოლოდ აქედან ვაიმპორტებთ
+export { ProtectedRoute } from './ProtectedRoute';
+export { LoginForm } from './LoginForm';
+export { useAuthStore } from './useAuthStore';

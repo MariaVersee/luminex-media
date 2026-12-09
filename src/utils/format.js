@@ -1,20 +1,8 @@
-const numberFormatter = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+import { getLocale } from '@/i18n';
 
 /**
- * 3200 → «3 200 ₾» (как принято в Грузии: пробел между тысячами, ₾ после числа).
- *
- * Почему не Intl с currency: 'GEL'? Разные браузеры по-разному форматируют
- * грузинскую валюту (Chrome показывает «GEL 3,200»). Здесь результат одинаковый везде.
- * @param {number} value
- */
-export function formatGel(value) {
-  return `${numberFormatter.format(value).replaceAll(',', ' ')} ₾`;
-}
-
-/**
- * 6132.5 → «6 133». Для кВт·ч, м² и прочих чисел без валюты.
- * @param {number} value
- * @param {number} [fractionDigits=0]
+ * 6132.5 → «6 133»: ათასებს შორის ჰარი, როგორც საქართველოშია მიღებული.
+ * Intl-ს currency: 'GEL'-ით არ ვიყენებთ - Chrome აჩვენებს «GEL 3,200».
  */
 export function formatNumber(value, fractionDigits = 0) {
   return new Intl.NumberFormat('en-US', {
@@ -25,18 +13,18 @@ export function formatNumber(value, fractionDigits = 0) {
     .replaceAll(',', ' ');
 }
 
-const dateFormatter = new Intl.DateTimeFormat('ka-GE', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
-});
+// 3200 → «3 200 ₾»
+export function formatGel(value) {
+  return `${formatNumber(value)} ₾`;
+}
 
-/**
- * '2026-12-05T18:53:27.076Z' → дата и время в часовом поясе пользователя.
- * @param {string} isoString
- */
-export function formatDate(isoString) {
-  return dateFormatter.format(new Date(isoString));
+// ISO თარიღი → თარიღი და დრო არჩეული ენის ფორმატში (ka-GE / en-GB / ru-RU)
+export function formatDate(isoString, language) {
+  return new Intl.DateTimeFormat(getLocale(language), {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(isoString));
 }

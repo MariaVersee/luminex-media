@@ -19,7 +19,6 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
-  // Отключает правила ESLint, которые спорят с Prettier о форматировании.
-  // Должен идти последним.
+  // თიშავს ESLint-ის წესებს, რომლებიც Prettier-ს ეწინააღმდეგება. ბოლოს უნდა იყოს
   eslintConfigPrettier,
 ])

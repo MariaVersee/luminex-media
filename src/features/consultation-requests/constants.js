@@ -1,7 +1,4 @@
-/**
- * Статусы заявки. В базе храним английский ключ, на экране — грузинский текст.
- * Так текст можно менять, не трогая данные.
- */
+// განაცხადის სტატუსები: ბაზაში ინახება ინგლისური გასაღები, ეკრანზე - თარგმანი t(`status.${status}`)
 export const REQUEST_STATUS = {
   NEW: 'new',
   MEASURING: 'measuring',
@@ -9,25 +6,16 @@ export const REQUEST_STATUS = {
   COMPLETED: 'completed',
 };
 
-export const REQUEST_STATUS_LABELS = {
-  [REQUEST_STATUS.NEW]: 'ახალი',
-  [REQUEST_STATUS.MEASURING]: 'აზომვაზეა',
-  [REQUEST_STATUS.OFFER_SENT]: 'შეთავაზება გაგზავნილია',
-  [REQUEST_STATUS.COMPLETED]: 'დასრულებული',
-};
-
-/** Цвет «бейджа» для каждого статуса */
+// თითოეული სტატუსის „ბეჯის“ ფერი (dark: - მუქი თემისთვის)
 export const REQUEST_STATUS_STYLES = {
-  [REQUEST_STATUS.NEW]: 'bg-blue-100 text-blue-700',
-  [REQUEST_STATUS.MEASURING]: 'bg-amber-100 text-amber-700',
-  [REQUEST_STATUS.OFFER_SENT]: 'bg-violet-100 text-violet-700',
-  [REQUEST_STATUS.COMPLETED]: 'bg-green-100 text-green-700',
+  [REQUEST_STATUS.NEW]: 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300',
+  [REQUEST_STATUS.MEASURING]:
+    'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
+  [REQUEST_STATUS.OFFER_SENT]:
+    'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300',
+  [REQUEST_STATUS.COMPLETED]:
+    'bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-300',
 };
 
-/** Порядок статусов — для селекта и статистики */
-export const REQUEST_STATUS_ORDER = [
-  REQUEST_STATUS.NEW,
-  REQUEST_STATUS.MEASURING,
-  REQUEST_STATUS.OFFER_SENT,
-  REQUEST_STATUS.COMPLETED,
-];
+// სტატუსების თანმიმდევრობა - სელექტისა და სტატისტიკისთვის
+export const REQUEST_STATUS_ORDER = Object.values(REQUEST_STATUS);

@@ -1,8 +1,4 @@
-/**
- * Все URL-адреса приложения в одном месте.
- * Используем ROUTES.CATALOG вместо строки '/catalog': если адрес поменяется,
- * правим одну строку, а опечатку в имени константы подсветит редактор.
- */
+// აპლიკაციის ყველა URL ერთ ადგილას: მისამართის შეცვლისას ერთ სტრიქონს ვასწორებთ
 export const ROUTES = {
   HOME: '/',
   CATALOG: '/catalog',
@@ -12,5 +8,4 @@ export const ROUTES = {
   ADMIN: '/admin',
   ADMIN_REQUESTS: '/admin/requests',
   ADMIN_PRODUCTS: '/admin/products',
-  ADMIN_CASES: '/admin/cases',
 };

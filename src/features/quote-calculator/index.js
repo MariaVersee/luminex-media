@@ -1,2 +1,2 @@
-// Публичный API feature «quote-calculator»
-export { QuoteCalculator } from './components/QuoteCalculator';
+// feature «quote-calculator»-ის საჯარო API
+export { QuoteCalculator } from './QuoteCalculator';

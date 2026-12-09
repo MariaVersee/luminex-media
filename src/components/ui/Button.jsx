@@ -1,14 +1,12 @@
+import { useTranslation } from 'react-i18next';
+
 const VARIANTS = {
   primary: 'bg-brand-500 text-white hover:bg-brand-600',
-  secondary: 'border border-slate-300 bg-white text-slate-700 hover:border-brand-500',
+  secondary: 'border border-line-strong bg-surface text-fg-soft hover:border-brand-500',
   danger: 'bg-red-600 text-white hover:bg-red-700',
 };
 
-/**
- * Кнопка проекта.
- * @param {{ variant?: 'primary'|'secondary'|'danger', isLoading?: boolean }} props
- * isLoading блокирует кнопку и показывает «…» — защита от двойной отправки формы.
- */
+// პროექტის ღილაკი. isLoading ბლოკავს ღილაკს - ფორმა ორჯერ არ გაიგზავნება
 export function Button({
   variant = 'primary',
   isLoading = false,
@@ -18,6 +16,8 @@ export function Button({
   children,
   ...props
 }) {
+  const { t } = useTranslation();
+
   return (
     <button
       type={type}
@@ -25,7 +25,7 @@ export function Button({
       className={`rounded-lg px-5 py-2.5 font-medium transition disabled:cursor-not-allowed disabled:opacity-60 ${VARIANTS[variant]} ${className}`}
       {...props}
     >
-      {isLoading ? 'იგზავნება…' : children}
+      {isLoading ? t('common.sending') : children}
     </button>
   );
 }
